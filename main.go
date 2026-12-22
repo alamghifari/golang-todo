@@ -240,6 +240,13 @@ func main() {
 	mux.HandleFunc("PUT /todos/{id}", srv.update)
 	mux.HandleFunc("DELETE /todos/{id}", srv.delete)
 
-	log.Println("Server jalan di http://localhost:8080")
-	log.Fatal(http.ListenAndServe(":8080", cors(mux)))
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "8080"
+	}
+	log.Printf("Server jalan di 0.0.0.0:%s", port)
+	log.Fatal(http.ListenAndServe("0.0.0.0:"+port, cors(mux)))
+
+	// log.Println("Server jalan di http://localhost:8080")
+	// log.Fatal(http.ListenAndServe(":8080", cors(mux)))
 }
