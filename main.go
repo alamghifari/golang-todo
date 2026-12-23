@@ -247,6 +247,6 @@ func main() {
 	// log.Printf("Server jalan di 0.0.0.0:%s", port)
 	// log.Fatal(http.ListenAndServe("0.0.0.0:"+port, cors(mux)))
 
-	log.Println("Server jalan di http://localhost:8080")
-	log.Fatal(http.ListenAndServe(":8080", cors(mux)))
+	log.Println("Server jalan di http://localhost:8081")
+	log.Fatal(http.ListenAndServe(":8081", cors(mux)))
 }
